@@ -1,0 +1,41 @@
+.container {
+    max-width: 900px;
+}
+
+.result-group {
+    display: grid;
+    grid-template-columns: 150px 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 8px;
+    font-size: 12px;
+    align-items: center;
+}
+
+.result-label {
+    font-weight: bold;
+    color: #000080;
+}
+
+.result-value {
+    font-family: 'Courier New', monospace;
+    color: #000000;
+    word-break: break-all;
+}
+
+.result-binary {
+    font-family: 'Courier New', monospace;
+    font-size: 9px;
+    color: #666;
+    word-break: break-all;
+    overflow-wrap: break-word;
+}
+
+.success {
+    background: #90ee90;
+    color: #006400;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 2px solid;
+    border-color: #00ff00 #006400 #006400 #00ff00;
+    font-size: 12px;
+}

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora VLSM</title>
+    <link rel="stylesheet" href="css/style-common.css">
+    <link rel="stylesheet" href="css/calculadora-vlsm.css">
+</head>
+<body>
+    <div class="container">
+        <div class="title-bar">
+            <div class="title-icon"></div>
+            Calculadora VLSM - Variable Length Subnet Mask
+        </div>
+
+        <h1>Calculadora de Subredes con VLSM</h1>
+
+        <div class="error" id="errorMsg"></div>
+
+        <div class="input-section">
+            <div class="input-group">
+                <label>Dirección IP Base:</label>
+                <input type="text" id="baseIP" placeholder="192.168.1.0" value="192.168.1.0">
+            </div>
+            <div class="input-group">
+                <label>Prefijo de Red:</label>
+                <input type="text" id="baseCIDR" placeholder="/24" value="/24">
+            </div>
+        </div>
+
+        <div class="subnet-inputs">
+            <div style="font-weight: bold; margin-bottom: 10px; font-size: 12px;">Subredes Requeridas (ordenadas por tamaño):</div>
+            <div id="subnetInputs">
+                <div class="subnet-input-row">
+                    <label>1.</label>
+                    <input type="text" placeholder="Nombre de la subred" class="subnet-name">
+                    <input type="number" placeholder="Hosts" min="1" class="subnet-hosts">
+                </div>
+            </div>
+            <div style="margin-top: 10px;">
+                <button class="add-subnet-btn" onclick="agregarSubred()">+ Agregar</button>
+                <button class="add-subnet-btn" onclick="quitarSubred()">- Quitar</button>
+            </div>
+        </div>
+
+        <div class="button-group">
+            <button onclick="calcularVLSM()">Calcular VLSM</button>
+            <button onclick="limpiar()">Limpiar</button>
+        </div>
+
+        <div class="summary-box" id="summary" style="display: none;">
+            <div class="summary-item">
+                <span class="summary-label">Red Base:</span>
+                <span id="summaryBase"></span>
+            </div>
+            <div class="summary-item">
+                <span class="summary-label">Total de Hosts Disponibles:</span>
+                <span id="summaryAvailable"></span>
+            </div>
+            <div class="summary-item">
+                <span class="summary-label">Total de Hosts Requeridos:</span>
+                <span id="summaryRequired"></span>
+            </div>
+            <div class="summary-item">
+                <span class="summary-label">Total de Hosts Asignados:</span>
+                <span id="summaryAssigned"></span>
+            </div>
+            <div class="summary-item">
+                <span class="summary-label">Estado:</span>
+                <span id="summaryStatus"></span>
+            </div>
+        </div>
+
+        <div class="results-section" id="results" style="display: none;">
+            <div class="section-title">Tabla de Subredes VLSM</div>
+            
+            <table class="subnet-table">
+                <thead>
+                    <tr>
+                        <th>Subred</th>
+                        <th>Hosts Req.</th>
+                        <th>Hosts Disp.</th>
+                        <th>Dirección de Red</th>
+                        <th>Máscara</th>
+                        <th>Primer Host</th>
+                        <th>Último Host</th>
+                        <th>Broadcast</th>
+                    </tr>
+                </thead>
+                <tbody id="subnetTableBody">
+                </tbody>
+            </table>
+        </div>
+
+        <div class="info-box">
+            <strong>Instrucciones:</strong> Ingrese la dirección IP base y el prefijo de red. Luego agregue las subredes que necesita 
+            especificando el nombre y la cantidad de hosts requeridos. La calculadora asignará automáticamente las subredes usando VLSM, 
+            optimizando el uso del espacio de direcciones. <strong>Nota:</strong> Las subredes se ordenarán automáticamente de mayor a menor 
+            cantidad de hosts para optimizar la asignación.
+        </div>
+    </div>
+
+    <script src="js/calculadora-vlsm.js"></script>
+</body>
+</html>

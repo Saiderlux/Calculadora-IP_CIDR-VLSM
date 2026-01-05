@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora IP (CIDR)</title>
+    <link rel="stylesheet" href="css/style-common.css">
+    <link rel="stylesheet" href="css/calculadora-ip.css">
+</head>
+<body>
+    <div class="container">
+        <div class="title-bar">
+            <div class="title-icon"></div>
+            Calculadora IP - CIDR
+        </div>
+
+        <h1>Calculadora de Direcciones IP y Subredes</h1>
+
+        <div class="error" id="errorMsg"></div>
+
+        <div class="input-section">
+            <div class="input-group">
+                <label>Dirección IP:</label>
+                <input type="text" id="ipAddress" placeholder="192.168.0.1" value="192.168.0.1">
+            </div>
+            <div class="input-group">
+                <label>Máscara de Red:</label>
+                <input type="text" id="netmask" placeholder="/24 o 255.255.255.0" value="/24">
+            </div>
+        </div>
+
+        <div class="button-group">
+            <button onclick="calcular()">Calcular</button>
+            <button onclick="limpiar()">Limpiar</button>
+        </div>
+
+        <div class="results-section" id="results" style="display: none;">
+            <div class="section-title">Información de la Red</div>
+            
+            <div class="result-group">
+                <div class="result-label">Clase:</div>
+                <div class="result-value" id="clase"></div>
+                <div></div>
+            </div>
+
+            <div class="result-group">
+                <div class="result-label">Dirección IP:</div>
+                <div class="result-value" id="ipDecimal"></div>
+                <div class="result-binary" id="ipBinary"></div>
+            </div>
+
+            <div class="result-group">
+                <div class="result-label">Máscara de Red:</div>
+                <div class="result-value" id="maskDecimal"></div>
+                <div class="result-binary" id="maskBinary"></div>
+            </div>
+
+            <div class="result-group">
+                <div class="result-label">Wildcard:</div>
+                <div class="result-value" id="wildcard"></div>
+                <div class="result-binary" id="wildcardBinary"></div>
+            </div>
+
+            <div class="result-group">
+                <div class="result-label">Dirección de Red:</div>
+                <div class="result-value" id="network"></div>
+                <div class="result-binary" id="networkBinary"></div>
+            </div>
+
+            <div class="result-group">
+                <div class="result-label">Primer Host:</div>
+                <div class="result-value" id="firstHost"></div>
+                <div class="result-binary" id="firstHostBinary"></div>
+            </div>
+
+            <div class="result-group">
+                <div class="result-label">Último Host:</div>
+                <div class="result-value" id="lastHost"></div>
+                <div class="result-binary" id="lastHostBinary"></div>
+            </div>
+
+            <div class="result-group">
+                <div class="result-label">Broadcast:</div>
+                <div class="result-value" id="broadcast"></div>
+                <div class="result-binary" id="broadcastBinary"></div>
+            </div>
+
+            <div class="result-group">
+                <div class="result-label">Hosts/Red:</div>
+                <div class="result-value" id="hostsPerNet"></div>
+                <div></div>
+            </div>
+
+            <div class="result-group">
+                <div class="result-label">Tipo de Red:</div>
+                <div class="result-value" id="networkType"></div>
+                <div></div>
+            </div>
+        </div>
+
+        <div class="info-box">
+            <strong>Instrucciones:</strong> Ingrese una dirección IP y una máscara de red (en formato /XX o decimal como 255.255.255.0). 
+            La calculadora mostrará la información de red, incluyendo dirección de red, broadcast, rango de hosts y representación binaria.
+        </div>
+    </div>
+
+    <script src="js/calculadora-ip.js"></script>
+</body>
+</html>
